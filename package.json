@@ -1,0 +1,22 @@
+{
+  "name": "overwatch-example",
+  "version": "1.0.0",
+  "description": "Exemplo da biblioteca Overwatch - lightweight sensible state manager",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "overwatch-ts": "^1.1.8",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.0.0",
+    "vite": "^4.4.0"
+  }
+}
