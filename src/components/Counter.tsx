@@ -1,8 +1,9 @@
 import React from 'react';
 import { useSharedState, usePicker } from 'overwatch-ts';
+import { CounterState } from '../types';
 
-const Counter = () => {
-  const [counter, setCounter] = useSharedState('counter');
+const Counter: React.FC = () => {
+  const [counter, setCounter] = useSharedState<CounterState>('counter');
 
   // Usando usePicker para selecionar apenas o valor do contador
   const value = usePicker('counter', c => c.value);
@@ -34,7 +35,7 @@ const Counter = () => {
     }));
   };
 
-  const setValue = newValue => {
+  const setValue = (newValue: number) => {
     setCounter(prev => ({
       ...prev,
       value: newValue,
@@ -70,10 +71,10 @@ const Counter = () => {
             type="number"
             className="input"
             placeholder="Definir valor"
-            onKeyPress={e => {
+            onKeyPress={(e: React.KeyboardEvent<HTMLInputElement>) => {
               if (e.key === 'Enter') {
-                setValue(parseInt(e.target.value) || 0);
-                e.target.value = '';
+                setValue(parseInt((e.target as HTMLInputElement).value) || 0);
+                (e.target as HTMLInputElement).value = '';
               }
             }}
           />

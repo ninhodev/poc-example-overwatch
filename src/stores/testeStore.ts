@@ -1,6 +1,7 @@
 import { createSharedState } from 'overwatch-ts';
+import { TesteState } from '../types';
 
-const initialTeste = {
+const initialTeste: TesteState = {
   name: '',
   age: 0,
   email: '',

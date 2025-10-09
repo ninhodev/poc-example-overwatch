@@ -1,16 +1,17 @@
 import React from 'react';
 import { useSharedState } from 'overwatch-ts';
+import { CounterState } from '../types';
 
-const MiddlewareDemo = () => {
-  const [counter, setCounter] = useSharedState('counter');
+const MiddlewareDemo: React.FC = () => {
+  const [counter, setCounter] = useSharedState<CounterState>('counter');
 
   // Middleware local específico para este componente
-  const localLogger = (newValue, next) => {
+  const localLogger = (newValue: CounterState, next: (value: CounterState) => void) => {
     console.log('🔍 Middleware local ativado:', newValue);
     next(newValue);
   };
 
-  const [localCounter, setLocalCounter] = useSharedState('counter', {
+  const [localCounter, setLocalCounter] = useSharedState<CounterState>('counter', {
     middleware: [localLogger],
   });
 

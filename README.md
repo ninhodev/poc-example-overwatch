@@ -1,6 +1,6 @@
-# Overwatch State Manager - Exemplo Completo
+# Overwatch State Manager - Exemplo Completo (TypeScript)
 
-Este projeto demonstra o uso da biblioteca **Overwatch** - um gerenciador de estado leve e sensato para aplicações React e Next.js.
+Este projeto demonstra o uso da biblioteca **Overwatch** - um gerenciador de estado leve e sensato para aplicações React e Next.js, agora completamente convertido para TypeScript.
 
 ## 🚀 Funcionalidades Demonstradas
 
@@ -22,6 +22,12 @@ Este projeto demonstra o uso da biblioteca **Overwatch** - um gerenciador de est
 - Otimização de re-renderizações
 - Acesso granular aos dados
 
+### 4. **TypeScript**
+- Tipagem completa para melhor desenvolvimento
+- Interfaces compartilhadas centralizadas
+- IntelliSense e autocompletar
+- Detecção de erros em tempo de compilação
+
 ## 📦 Instalação
 
 ```bash
@@ -39,19 +45,25 @@ npm run build
 
 ```
 src/
-├── components/           # Componentes React
-│   ├── ThemeSwitcher.jsx    # Gerenciamento de tema
-│   ├── Counter.jsx          # Contador com histórico
-│   ├── UserProfile.jsx      # Perfil de usuário
-│   ├── MiddlewareDemo.jsx   # Demonstração de middlewares
-│   └── StateInspector.jsx   # Inspetor de estado
-├── stores/              # Configuração dos estados
-│   ├── themeStore.js        # Estado do tema
-│   ├── counterStore.js      # Estado do contador
-│   └── userStore.js         # Estado do usuário
-├── App.jsx              # Componente principal
-├── main.jsx            # Ponto de entrada
-└── index.css           # Estilos globais
+├── components/           # Componentes React com TypeScript
+│   ├── ThemeSwitcher.tsx    # Gerenciamento de tema
+│   ├── Counter.tsx          # Contador com histórico
+│   ├── UserProfile.tsx      # Perfil de usuário
+│   ├── MiddlewareDemo.tsx   # Demonstração de middlewares
+│   ├── StateInspector.tsx   # Inspetor de estado
+│   └── Teste.tsx            # Componente de teste
+├── stores/              # Configuração dos estados com tipagem
+│   ├── themeStore.ts        # Estado do tema
+│   ├── counterStore.ts      # Estado do contador
+│   ├── userStore.ts         # Estado do usuário
+│   └── testeStore.ts        # Estado de teste
+├── types/               # Definições de tipos TypeScript
+│   └── index.ts             # Interfaces compartilhadas
+├── App.tsx              # Componente principal
+├── main.tsx            # Ponto de entrada
+├── index.css           # Estilos globais
+├── tsconfig.json       # Configuração do TypeScript
+└── vite.config.ts      # Configuração do Vite
 ```
 
 ## 🔧 Como Usar a Biblioteca Overwatch
@@ -165,6 +177,27 @@ const [estado, setEstado] = useSharedState('meuEstado', {
 - Middlewares podem validar dados antes de atualizar
 - Previnem estados inválidos
 - Fornecem feedback de erro
+
+## 🔄 Conversão para TypeScript
+
+Este projeto foi completamente convertido de JavaScript para TypeScript, incluindo:
+
+- ✅ **Todos os componentes React** (.jsx → .tsx)
+- ✅ **Todos os stores** (.js → .ts)
+- ✅ **Configuração do TypeScript** (tsconfig.json)
+- ✅ **Tipagem completa de interfaces**
+- ✅ **Tipos compartilhados centralizados** (src/types/)
+- ✅ **Configuração do Vite para TypeScript**
+- ✅ **IntelliSense e autocompletar**
+- ✅ **Detecção de erros em tempo de compilação**
+
+### Benefícios da Conversão
+
+- **Melhor experiência de desenvolvimento** com IntelliSense
+- **Detecção precoce de erros** durante a compilação
+- **Documentação viva** através de tipos
+- **Refatoração mais segura** com verificação de tipos
+- **Melhor manutenibilidade** do código
 
 ## 🚀 Executando o Projeto
 

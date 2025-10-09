@@ -1,7 +1,8 @@
 import { createSharedState, applyMiddleware } from 'overwatch-ts';
+import { ThemeState } from '../types';
 
 // Estado inicial do tema
-const initialTheme = {
+const initialTheme: ThemeState = {
   mode: 'dark',
   primaryColor: '#667eea',
   secondaryColor: '#764ba2',
@@ -13,13 +14,13 @@ createSharedState('theme', initialTheme, {
 });
 
 // Middleware global para logging de mudanças de tema
-const themeLogger = (newValue, next) => {
+const themeLogger = (newValue: ThemeState, next: (value: ThemeState) => void) => {
   console.log('🎨 Tema alterado:', newValue);
   next(newValue);
 };
 
 // Middleware para persistir tema no localStorage
-const themePersister = (newValue, next) => {
+const themePersister = (newValue: ThemeState, next: (value: ThemeState) => void) => {
   localStorage.setItem('overwatch-theme', JSON.stringify(newValue));
   next(newValue);
 };

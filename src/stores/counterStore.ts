@@ -1,7 +1,8 @@
 import { createSharedState, applyMiddleware } from 'overwatch-ts';
+import { CounterState } from '../types';
 
 // Estado inicial do contador
-const initialCounter = {
+const initialCounter: CounterState = {
   value: 0,
   history: [],
   lastAction: null,
@@ -13,13 +14,13 @@ createSharedState('counter', initialCounter, {
 });
 
 // Middleware para logging de ações do contador
-const counterLogger = (newValue, next) => {
+const counterLogger = (newValue: CounterState, next: (value: CounterState) => void) => {
   console.log('🔢 Contador alterado:', newValue);
   next(newValue);
 };
 
 // Middleware para manter histórico de mudanças
-const historyMiddleware = (newValue, next) => {
+const historyMiddleware = (newValue: CounterState, next: (value: CounterState) => void) => {
   const updatedValue = {
     ...newValue,
     history: [

@@ -1,7 +1,8 @@
 import { createSharedState, applyMiddleware } from 'overwatch-ts';
+import { UserState } from '../types';
 
 // Estado inicial do usuário
-const initialUser = {
+const initialUser: UserState = {
   name: '',
   email: '',
   isLoggedIn: false,
@@ -17,7 +18,7 @@ createSharedState('user', initialUser, {
 });
 
 // Middleware para validação de email
-const emailValidator = (newValue, next) => {
+const emailValidator = (newValue: UserState, next: (value: UserState) => void) => {
   if (newValue.email && !isValidEmail(newValue.email)) {
     console.warn('⚠️ Email inválido fornecido');
     return; // Não atualiza o estado se o email for inválido
@@ -26,7 +27,7 @@ const emailValidator = (newValue, next) => {
 };
 
 // Middleware para logging de mudanças de usuário
-const userLogger = (newValue, next) => {
+const userLogger = (newValue: UserState, next: (value: UserState) => void) => {
   console.log('👤 Usuário alterado:', {
     name: newValue.name,
     email: newValue.email,
@@ -36,7 +37,7 @@ const userLogger = (newValue, next) => {
 };
 
 // Função auxiliar para validar email
-function isValidEmail(email) {
+function isValidEmail(email: string): boolean {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   return emailRegex.test(email);
 }

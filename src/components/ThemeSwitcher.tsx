@@ -1,8 +1,9 @@
 import React from 'react';
 import { useSharedState, usePicker } from 'overwatch-ts';
+import { ThemeState } from '../types';
 
-const ThemeSwitcher = () => {
-  const [theme, setTheme] = useSharedState('theme');
+const ThemeSwitcher: React.FC = () => {
+  const [theme, setTheme] = useSharedState<ThemeState>('theme');
 
   // Usando usePicker para selecionar apenas o modo do tema
   const mode = usePicker('theme', t => t.mode);
@@ -14,7 +15,7 @@ const ThemeSwitcher = () => {
     }));
   };
 
-  const changePrimaryColor = color => {
+  const changePrimaryColor = (color: string) => {
     setTheme(prev => ({
       ...prev,
       primaryColor: color,

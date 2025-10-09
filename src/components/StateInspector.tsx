@@ -1,7 +1,8 @@
 import React from 'react';
 import { useSharedState, usePicker } from 'overwatch-ts';
+import { ThemeState, CounterState, UserState, TesteState } from '../types';
 
-const StateInspector = () => {
+const StateInspector: React.FC = () => {
   // Usando usePicker para selecionar partes específicas do estado
   const themeMode = usePicker('theme', t => t.mode);
   const counterValue = usePicker('counter', c => c.value);
@@ -9,10 +10,10 @@ const StateInspector = () => {
   const isLoggedIn = usePicker('user', u => u.isLoggedIn);
 
   // Estado completo para demonstração
-  const [theme] = useSharedState('theme');
-  const [counter] = useSharedState('counter');
-  const [user] = useSharedState('user');
-  const [teste] = useSharedState('teste');
+  const [theme] = useSharedState<ThemeState>('theme');
+  const [counter] = useSharedState<CounterState>('counter');
+  const [user] = useSharedState<UserState>('user');
+  const [teste] = useSharedState<TesteState>('teste');
 
   return (
     <div className="example-card">

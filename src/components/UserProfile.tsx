@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { useSharedState, usePicker } from 'overwatch-ts';
+import { UserState, FormData } from '../types';
 
-const UserProfile = () => {
-  const [user, setUser] = useSharedState('user');
+const UserProfile: React.FC = () => {
+  const [user, setUser] = useSharedState<UserState>('user');
 
   // Usando usePicker para selecionar apenas o status de login
   const isLoggedIn = usePicker('user', u => u.isLoggedIn);
@@ -10,7 +11,7 @@ const UserProfile = () => {
   // Usando usePicker para selecionar apenas as preferências
   const preferences = usePicker('user', u => u.preferences);
 
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<FormData>({
     name: '',
     email: '',
   });
@@ -46,7 +47,7 @@ const UserProfile = () => {
     }));
   };
 
-  const changeLanguage = language => {
+  const changeLanguage = (language: string) => {
     setUser(prev => ({
       ...prev,
       preferences: {
@@ -73,7 +74,7 @@ const UserProfile = () => {
               className="input"
               placeholder="Nome"
               value={formData.name}
-              onChange={e =>
+              onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                 setFormData(prev => ({ ...prev, name: e.target.value }))
               }
               style={{ marginBottom: '10px' }}
@@ -83,7 +84,7 @@ const UserProfile = () => {
               className="input"
               placeholder="Email"
               value={formData.email}
-              onChange={e =>
+              onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                 setFormData(prev => ({ ...prev, email: e.target.value }))
               }
               style={{ marginBottom: '10px' }}
@@ -119,7 +120,7 @@ const UserProfile = () => {
                 <label>Idioma:</label>
                 <select
                   value={preferences.language}
-                  onChange={e => changeLanguage(e.target.value)}
+                  onChange={(e: React.ChangeEvent<HTMLSelectElement>) => changeLanguage(e.target.value)}
                   className="input"
                   style={{ marginTop: '5px' }}
                 >
