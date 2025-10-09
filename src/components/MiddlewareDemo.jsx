@@ -3,7 +3,7 @@ import { useSharedState } from 'overwatch-ts';
 
 const MiddlewareDemo = () => {
   const [counter, setCounter] = useSharedState('counter');
-  
+
   // Middleware local específico para este componente
   const localLogger = (newValue, next) => {
     console.log('🔍 Middleware local ativado:', newValue);
@@ -11,14 +11,14 @@ const MiddlewareDemo = () => {
   };
 
   const [localCounter, setLocalCounter] = useSharedState('counter', {
-    middleware: [localLogger]
+    middleware: [localLogger],
   });
 
   const incrementWithLocalMiddleware = () => {
     setLocalCounter(prev => ({
       ...prev,
       value: prev.value + 1,
-      lastAction: 'local-increment'
+      lastAction: 'local-increment',
     }));
   };
 
@@ -26,7 +26,7 @@ const MiddlewareDemo = () => {
     setCounter(prev => ({
       ...prev,
       value: prev.value + 1,
-      lastAction: 'global-increment'
+      lastAction: 'global-increment',
     }));
   };
 
@@ -34,12 +34,10 @@ const MiddlewareDemo = () => {
     <div className="example-card">
       <h3>🔧 Demonstração de Middlewares</h3>
       <p>Demonstra a diferença entre middlewares globais e locais.</p>
-      
+
       <div className="controls">
-        <div className="counter">
-          Valor atual: {counter.value}
-        </div>
-        
+        <div className="counter">Valor atual: {counter.value}</div>
+
         <div style={{ display: 'flex', gap: '10px', justifyContent: 'center' }}>
           <button className="button" onClick={incrementWithoutLocalMiddleware}>
             Incrementar (Global)
@@ -48,7 +46,7 @@ const MiddlewareDemo = () => {
             Incrementar (Local)
           </button>
         </div>
-        
+
         <div className="log">
           <strong>Console Logs:</strong>
           <div className="log-entry info">
@@ -61,7 +59,7 @@ const MiddlewareDemo = () => {
             • Abra o console do navegador para ver os logs
           </div>
         </div>
-        
+
         <div className="user-info">
           <strong>Última ação:</strong> {counter.lastAction || 'Nenhuma'}
         </div>

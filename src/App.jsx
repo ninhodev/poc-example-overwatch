@@ -4,11 +4,13 @@ import Counter from './components/Counter';
 import UserProfile from './components/UserProfile';
 import MiddlewareDemo from './components/MiddlewareDemo';
 import StateInspector from './components/StateInspector';
+import Teste from './components/Teste';
 
 // Importar os stores para inicializar os estados
 import './stores/themeStore';
 import './stores/counterStore';
 import './stores/userStore';
+import './stores/testeStore';
 
 function App() {
   return (
@@ -27,6 +29,7 @@ function App() {
         <UserProfile />
         <MiddlewareDemo />
         <StateInspector />
+        <Teste />
       </div>
 
       <footer className="footer">
